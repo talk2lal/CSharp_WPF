@@ -1,0 +1,51 @@
+<Window x:Class="DXGrid_GridLayout.Window1" 
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" 
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" 
+        xmlns:dx="http://schemas.devexpress.com/winfx/2008/xaml/core" 
+        xmlns:dxg="http://schemas.devexpress.com/winfx/2008/xaml/grid" 
+             xmlns:dxe="http://schemas.devexpress.com/winfx/2008/xaml/editors" 
+        xmlns:local="clr-namespace:DXGrid_GridLayout" 
+        Title="Window1" Height="300" Width="450" WindowState="Maximized">
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+        <dxg:GridControl x:Name="grid"
+                         dx:DXSerializer.StoreLayoutMode="All" 
+                         dxg:GridSerializationOptions.AddNewColumns="False"  dxg:GridSerializationOptions.RemoveOldColumns="False"
+                         UseFieldNameForSerialization="True">
+            <dxg:GridColumn FieldName="IssueName"/>
+            <dxg:GridColumn FieldName="IssueType"/>
+            <dxg:GridColumn FieldName="IsPrivate" Header="Private"/>
+            <!--<dxg:GridColumn FieldName="StatusName" Header="StatusName"/>-->
+
+            <dxg:GridColumn FieldName="StatusName">
+                <dxg:GridColumn.ColumnHeaderContentStyle>
+                    <Style TargetType="ContentControl">
+                        <Setter Property="FontSize" Value="14"/>
+                    </Style>
+                </dxg:GridColumn.ColumnHeaderContentStyle>
+                <dxg:GridColumn.CellTemplate>
+                    <DataTemplate>
+                        <dxe:ComboBoxEdit x:Name="PART_Editor" ItemsSource="{Binding RowData.Row.StatusListString}" />
+                    </DataTemplate>
+                </dxg:GridColumn.CellTemplate>
+            </dxg:GridColumn>
+
+            <dxg:GridControl.View>
+                <dxg:TableView AutoWidth="True" FontSize="15"/>
+            </dxg:GridControl.View>
+        </dxg:GridControl>
+
+        <StackPanel Grid.Row="1" Orientation="Vertical">
+            <StackPanel Orientation="Horizontal">
+                <Button Margin="1" Content="Add a New Column" Click="OnAddNewColumn"/>
+            </StackPanel>
+            <StackPanel Orientation="Horizontal">
+                <Button Content="Save Layout" Margin="1" Click="OnSaveLayout"/>
+                <Button Content="Restore Layout" Margin="1" Click="OnRestoreLayout"/>
+            </StackPanel>
+        </StackPanel>
+    </Grid>
+</Window>
