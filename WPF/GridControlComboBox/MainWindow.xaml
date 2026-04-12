@@ -1,0 +1,35 @@
+﻿<Window 
+    x:Class="DXGridSample.MainWindow" 
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" 
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" 
+    xmlns:dxg="http://schemas.devexpress.com/winfx/2008/xaml/grid" 
+    xmlns:dxe="http://schemas.devexpress.com/winfx/2008/xaml/editors" 
+    xmlns:dx="http://schemas.devexpress.com/winfx/2008/xaml/core" 
+    xmlns:dxb="http://schemas.devexpress.com/winfx/2008/xaml/bars" 
+	xmlns:local="clr-namespace:DXGridSample"
+    xmlns:dxmvvm="http://schemas.devexpress.com/winfx/2008/xaml/mvvm"
+    DataContext="{dxmvvm:ViewModelSource Type=local:MainViewModel}"
+    Name="win" 
+    Title="MainWindow" 
+    Height="350" 
+    Width="525">
+	<Window.Resources>
+	</Window.Resources>
+
+    <dxg:GridControl ItemsSource="{Binding Items}">
+        <dxg:GridControl.Columns>
+            <dxg:GridColumn FieldName="Filter">
+                <dxg:GridColumn.CellTemplate>
+                    <DataTemplate>
+                        <dxe:ComboBoxEdit Name="PART_Editor" ItemsSource="{Binding RowData.Row.Filters}" SelectedIndexChanged="PART_Editor_SelectedIndexChanged"
+                                          AllowRejectUnknownValues="True" ValidateOnTextInput="False" ProcessNewValue="PART_Editor_ProcessNewValue"/>
+                    </DataTemplate>
+                </dxg:GridColumn.CellTemplate>
+            </dxg:GridColumn>
+        </dxg:GridControl.Columns>
+        <dxg:GridControl.View>
+            <dxg:TableView AutoWidth="True"/>
+        </dxg:GridControl.View>
+    </dxg:GridControl>
+    
+</Window>
